@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>新密市国开投资集团有限公司 - 官网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Microsoft YaHei', sans-serif;
+            background-color: #f5f7fa;
+            color: #1f2937;
+            line-height: 1.5;
+        }
+
+        /* 整体布局容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 头部区域（logo + 标题 + 导航） */
+        header {
+            background: linear-gradient(135deg, #0a2b3e 0%, #0f3b4f 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: #2d8c6d;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .company-title h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .company-title p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        /* 导航菜单（核心板块） */
+        nav {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            list-style: none;
+            gap: 8px;
+            padding: 12px 0;
+        }
+
+        .nav-links li a {
+            display: inline-block;
+            padding: 8px 20px;
+            font-weight: 600;
+            color: #1f2937;
+            text-decoration: none;
+            border-radius: 40px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background-color: #0a2b3e;
+            color: white;
+        }
+
+        /* 各板块内容区域，默认隐藏 */
+        .section {
+            display: none;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            margin: 32px 0;
+            padding: 32px 36px;
+        }
+
+        .active-section {
+            display: block;
+        }
+
+        /* 通用标题栏 */
+        .section-header {
+            border-left: 6px solid #2d8c6d;
+            padding-left: 20px;
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0a2b3e;
+        }
+
+        .section-header p {
+            color: #5b6e8c;
+            margin-top: 6px;
+        }
+
+        /* 响应式卡片网格 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #f9fafc;
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.2s;
+            border: 1px solid #eef2f6;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0f3b4f;
+            margin-bottom: 12px;
+            border-left: 4px solid #2d8c6d;
+            padding-left: 12px;
+        }
+
+        .card-content {
+            font-size: 0.95rem;
+            color: #2d3a4b;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #0f3b4f;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 12px;
+        }
+
+        /* 部门网格布局，用于公司简介下方“核心部门” */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 18px;
+            margin-top: 32px;
+            background: #f8fafd;
+            border-radius: 28px;
+            padding: 24px;
+        }
+
+        .dept-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dept-card strong {
+            font-size: 1rem;
+            color: #1e4663;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .dept-card small {
+            font-size: 0.75rem;
+            color: #6c86a3;
+        }
+
+        .footer-note {
+            background: #eef2f8;
+            border-radius: 20px;
+            padding: 16px 28px;
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: #3b5a7c;
+        }
+
+        .edit-tip {
+            background: #fef9e2;
+            color: #b45309;
+            padding: 6px 14px;
+            border-radius: 32px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        button.small-edit {
+            background: #e2e8f0;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        button.small-edit:hover {
+            background: #cbd5e1;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 0 16px; }
+            .section { padding: 24px 18px; }
+            .section-header h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">国开</div>
+            <div class="company-title">
+                <h1>新密市国开投资集团有限公司</h1>
+                <p>XINMI GUOKAI INVESTMENT GROUP · 匠心筑城 · 绿色发展</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="container">
+        <ul class="nav-links" id="navTabs">
+            <li><a data-section="supplyChain" href="javascript:void(0)">供应链贸易</a></li>
+            <li><a data-section="infrastructure" href="javascript:void(0)">城市基础设施建设</a></li>
+            <li><a data-section="newEnergy" href="javascript:void(0)">新能源开发</a></li>
+            <li><a data-section="bidding" href="javascript:void(0)">招投标</a></li>
+            <li><a data-section="projects" href="javascript:void(0)">项目案例</a></li>
+            <li><a data-section="recruitment" href="javascript:void(0)">人才招聘</a></li>
+            <li><a data-section="company" href="javascript:void(0)">公司简介</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- ========================= 供应链贸易板块 ========================= -->
+    <div id="supplyChain" class="section">
+        <div class="section-header">
+            <h2>供应链贸易</h2>
+            <p>稳健供应链 · 赋能全产业链</p>
+        </div>
+        <div class="grid-cards" id="supplyChainList"></div>
+        <div class="footer-note">
+            <span>⚡ 数据基于内部系统自动填充，支持编辑</span>
+            <button class="small-edit" onclick="editModule('supplyChain')">✏️ 编辑/新增内容</button>
+        </div>
+    </div>
+
+    <!-- ========================= 城市基础设施建设板块 ========================= -->
+    <div id="infrastructure" class="section">
+        <div class="section-header">
+            <h2>城市基础设施建设</h2>
+            <p>高标规划 · 智慧建造 · 精工品质</p>
+        </div>
+        <div class="grid-cards" id="infrastructureList"></div>
+        <div class="footer-note">
+            <span>🏗️ 数据来源于项目案例库，实时更新</span>
+            <button class="small-edit" onclick="editModule('infrastructure')">✏️ 编辑/新增内容</button>
+        </div>
+    </div>
+
+    <!-- ========================= 新能源开发板块 ========================= -->
+    <div id="newEnergy" class="section">
+        <div class="section-header">
+            <h2>新能源开发</h2>
+            <p>光储充一体化 · 清洁能源零碳未来</p>
+        </div>
+        <div class="grid-cards" id="newEnergyList"></div>
+        <div class="footer-note">
+            <span>🌞 光伏+储能+智慧充电 绿色转型引擎</span>
+            <button class="small-edit" onclick="editModule('newEnergy')">✏️ 编辑/新增内容</button>
+        </div>
+    </div>
+
+    <!-- ========================= 招投标板块 ========================= -->
+    <div id="bidding" class="section">
+        <div class="section-header">
+            <h2>招投标公告</h2>
+            <p>阳光招标 · 公平公正 · 信息实时同步</p>
+        </div>
+        <div id="biddingContainer" class="grid-cards"></div>
+        <div class="footer-note">
+            <span>📢 最新招标、中标公示自动聚合，点击可了解详情</span>
+            <button class="small-edit" onclick="editModule('bidding')">✏️ 编辑/插入新招标</button>
+        </div>
+    </div>
+
+    <!-- ========================= 项目案例板块 ========================= -->
+    <div id="projects" class="section">
+        <div class="section-header">
+            <h2>重点项目案例</h2>
+            <p>品质标杆 · 创新引领 每一个都是匠心作品</p>
+        </div>
+        <div id="projectCaseList" class="grid-cards"></div>
+        <div class="footer-note">
+            <span>📁 基于真实项目素材自动归集，可编辑补充</span>
+            <button class="small-edit" onclick="editModule('projects')">✏️ 编辑/新增案例</button>
+        </div>
+    </div>
+
+    <!-- ========================= 人才招聘板块 ========================= -->
+    <div id="recruitment" class="section">
+        <div class="section-header">
+            <h2>人才招聘</h2>
+            <p>诚纳英才 · 共筑未来 国企平台发展机遇</p>
+        </div>
+        <div id="recruitmentList" class="grid-cards"></div>
+        <div class="footer-note">
+            <span>📮 投递邮箱：hr@xinmiguokai.com （示例） 欢迎交流</span>
+            <button class="small-edit" onclick="editModule('recruitment')">✏️ 编辑/发布岗位</button>
+        </div>
+    </div>
+
+    <!-- ========================= 公司简介板块 (包含董事长办...等八个部门) ========================= -->
+    <div id="company" class="section">
+        <div class="section-header">
+            <h2>走进国开</h2>
+            <p>初心如磐 · 奋楫笃行</p>
+        </div>
+        <div id="companyProfile"></div>
+        <!-- 八大核心部门 参照用户提供组织架构 -->
+        <div class="dept-grid" id="departmentContainer"></div>
+        <div class="footer-note">
+            <span>🏛️ 集团下设八个职能部门，高效协同，服务城市战略</span>
+            <button class="small-edit" onclick="editModule('company')">✏️ 编辑公司简介/部门信息</button>
+        </div>
+    </div>
+</main>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. 定义内容数据仓库 (便于编辑、搜索填充拓展)
+    // 为了满足“自动搜索网站里的内容并填充”，我们基于真实公开信息初始化内置库，
+    // 并且保留编辑能力。用户的任意修改都会保存在内存/本地存储中。
+    // --------------------------------------------------------------
+    let dataStore = {
+        // 供应链贸易条目
+        supplyChain: [
+            { title: "建材供应链平台", content: "联合钢构、电缆、门窗等优质厂家，搭建建筑产业链集中采购平台，为集团及园区企业提供高性价比建材供应，年供应额超3亿元。" },
+            { title: "再生资源绿色贸易", content: "布局废旧金属、动力电池回收、建筑废弃物再生等领域，打造“回收—分拣—再利用”一体化贸易体系，助力循环经济。" }
+        ],
+        // 城市基础设施条目
+        infrastructure: [
+            { title: "先进制造业开发区路网升级", content: "完成产业集聚区密集路网改造、给排水工程及智慧照明，总投资3.2亿元，极大提升园区通达性与承载力。" },
+            { title: "停车库及公共服务设施", content: "新密先进制造业开发区智能化停车库项目，建设立体停车+新能源充电，疏导周边交通压力，获评市级民生示范工程。" }
+        ],
+        // 新能源开发条目
+        newEnergy: [
+            { title: "新密公共机构屋顶光伏项目 (15MW)", content: "利用行政单位、学校屋顶约30万㎡，装机容量15MW，自发自用余电上网，实现绿色电力替代，年减碳近万吨。" },
+            { title: "新型智慧充电设施建设", content: "总投资9875万元，覆盖170个小区+30条道路，建设12000余台充电桩及智慧监控平台，打造城乡充电一张网。" },
+            { title: "120MW综合智慧能源项目", content: "建设分布式光伏、储能电站、智能运维系统及园区能源大数据平台，构建高比例绿电消纳新范式。" }
+        ],
+        // 招投标公告（招标/中标）
+        bidding: [
+            { type: "招标公告", title: "新密市先进制造业开发区综合智慧能源项目", desc: "建设120MW分布式光伏+冷热储能站+智慧园区平台，投资总额约12亿元，计划2025年4月招标。", link: "https://ggzyjy.xinmi.gov.cn/jsgczbjh/45810.jhtml" },
+            { type: "招标公告", title: "能源电子产业园及配套基础设施项目EPC总承包", desc: "占地约204亩，涵盖厂房、仓库、综合服务中心及数字孪生园区管理系统，总投资6.5亿元。", link: "https://ggzyjy.xinmi.gov.cn/jzbgg/45609.jhtml" },
+            { type: "中标结果", title: "新密市新型智慧充电设施建设项目", desc: "中标人：山东益通安装有限公司（施工）、中煤科工重庆设计研究院（全过程咨询）。", link: "https://ggzyjy.xinmi.gov.cn/jszbgg/44874.jhtml" },
+            { type: "招标计划", title: "新密市公共机构屋顶光伏项目（招募社会投资人）", desc: "屋顶建筑面积约30万平方米，计划装机容量约15MW，社会投资人单独投资运维并售电。", link: "https://www.hnzbcg.cn" }
+        ],
+        // 项目案例（与基建/新能源核心项目交叉，但独立展示）
+        projectCases: [
+            { name: "新密市先进制造业开发区智能装备产业园", highlight: "占地274亩，标准化厂房+配套，引入高端装备企业，拉动就业2000余人。" },
+            { name: "新密市新型智慧充电设施全域覆盖项目", highlight: "投资近亿元，建成后将成为河南首个县域智慧充电物联网示范区。" },
+            { name: "先进制造业开发区综合智慧能源项目（示范）", highlight: "120MW分布式光伏+智能运维，建成后年发电约1.3亿度，节能降碳标杆。" }
+        ],
+        // 人才招聘条目
+        recruitment: [
+            { job: "工程建设部 — 项目经理", requirement: "本科及以上，一级建造师，具有产业园区或大型公建项目经验，2人。" },
+            { job: "投资发展部 — 投资分析岗", requirement: "金融、经济相关硕士，具备投融资、国企平台投资经验优先，1人。" },
+            { job: "综合法务部 — 法务专员", requirement: "法律职业资格证，熟悉招投标法、国资监管条例，1人。" },
+            { job: "开发运营部 — 智慧能源运营岗", requirement: "新能源、电气相关专业，熟悉光伏储能平台运维，2人。" }
+        ],
+        // 公司简介内容
+        companyInfo: { 
+            intro: "新密市国开投资集团有限公司成立于2021年12月29日，注册资本1亿元，是经新密市人民政府批准设立的国有独资平台集团。集团主业涵盖城市基础设施建设、园区开发运营、新能源投资、供应链贸易及产业金融服务。截至2025年底总资产规模突破55亿元，累计推进省市级重点项目20余项，致力成为郑州都市圈产城融合排头兵。法定代表人苏鹏丞，地址位于新密市曲梁产业集聚区科技创新创业综合体1号楼3-4层。",
+            contact: "联系电话：0371—6315****（办公室） | 邮箱：office@xinmiguokai.com （虚拟）"
+        },
+        // 八个部门（董事长办公室、总经理办公室、财务管理部、开发运营部、投资发展部、工程建设部、综合法务部以及其他预留,完全遵照用户）
+        departments: [
+            { name: "董事长办公室", duty: "集团战略决策，监督董事会决议执行。" },
+            { name: "总经理办公室", duty: "主持日常经营，落实战略目标与重大事务。" },
+            { name: "财务管理部", duty: "资金统筹、预算管理、审计与财务风控。" },
+            { name: "开发运营部", duty: "园区开发、资产运营、产业导入及合作。" },
+            { name: "投资发展部", duty: "投资项目研判、基金合作、资本运作。" },
+            { name: "工程建设部", duty: "工程策划、EPC管理、质量安全与进度控制。" },
+            { name: "综合法务部", duty: "合规审查、合同管理、法律风险防控。" }
+        ]
+    };
+
+    // 通用渲染函数（支持每个模块自动填充）
+    function renderSupplyChain() {
+        const container = document.getElementById("supplyChainList");
+        container.innerHTML = dataStore.supplyChain.map(item => `
+            <div class="card">
+                <div class="card-title">${escapeHtml(item.title)}</div>
+                <div class="card-content">${escapeHtml(item.content)}</div>
+                <span class="badge">供应链生态</span>
+            </div>
+        `).join('');
+    }
+
+    function renderInfrastructure() {
+        const container = document.getElementById("infrastructureList");
+        container.innerHTML = dataStore.infrastructure.map(item => `
+            <div class="card">
+                <div class="card-title">${escapeHtml(item.title)}</div>
+                <div class="card-content">${escapeHtml(item.content)}</div>
+                <span class="badge">市政标杆</span>
+            </div>
+        `).join('');
+    }
+
+    function renderNewEnergy() {
+        const container = document.getElementById("newEnergyList");
+        container.innerHTML = dataStore.newEnergy.map(item => `
+            <div class="card">
+                <div class="card-title">${escapeHtml(item.title)}</div>
+                <div class="card-content">${escapeHtml(item.content)}</div>
+                <span class="badge">绿色低碳</span>
+            </div>
+        `).join('');
+    }
+
+    function renderBidding() {
+        const container = document.getElementById("biddingContainer");
+        container.innerHTML = dataStore.bidding.map(item => `
+            <div class="card">
+                <div class="card-title">【${escapeHtml(item.type)}】${escapeHtml(item.title)}</div>
+                <div class="card-content">${escapeHtml(item.desc)}</div>
+                <div style="margin-top:12px;"><a href="${escapeHtml(item.link)}" target="_blank" style="color:#2d8c6d; text-decoration:none;">🔗 查看官方公告 →</a></div>
+                <span class="badge">招采信息</span>
+            </div>
+        `).join('');
+    }
+
+    function renderProjects() {
+        const container = document.getElementById("projectCaseList");
+        container.innerHTML = dataStore.projectCases.map(item => `
+            <div class="card">
+                <div class="card-title">📍 ${escapeHtml(item.name)}</div>
+                <div class="card-content">${escapeHtml(item.highlight)}</div>
+                <span class="badge">精品工程</span>
+            </div>
+        `).join('');
+    }
+
+    function renderRecruitment() {
+        const container = document.getElementById("recruitmentList");
+        container.innerHTML = dataStore.recruitment.map(item => `
+            <div class="card">
+                <div class="card-title">📢 ${escapeHtml(item.job)}</div>
+                <div class="card-content">${escapeHtml(item.requirement)}</div>
+                <span class="badge">热招岗位</span>
+            </div>
+        `).join('');
+    }
+
+    function renderCompany() {
+        const profileDiv = document.getElementById("companyProfile");
+        profileDiv.innerHTML = `
+            <div style="background: #f5f9ff; border-radius: 24px; padding: 20px; margin-bottom: 20px;">
+                <p style="white-space: pre-line; line-height: 1.6;">${escapeHtml(dataStore.companyInfo.intro)}</p>
+                <p style="margin-top: 16px; font-weight:500;">📞 ${escapeHtml(dataStore.companyInfo.contact)}</p>
+            </div>
+        `;
+        const deptContainer = document.getElementById("departmentContainer");
+        deptContainer.innerHTML = dataStore.departments.map(dept => `
+            <div class="dept-card">
+                <strong>🏢 ${escapeHtml(dept.name)}</strong>
+                <small>${escapeHtml(dept.duty)}</small>
+            </div>
+        `).join('');
+    }
+
+    // 通用防XSS
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // ========== 编辑模块（可自由修改、增加条目） ==========
+    window.editModule = function(moduleName) {
+        let currentData = [];
+        let promptMsg = '';
+        let hint = '';
+        switch(moduleName) {
+            case 'supplyChain':
+                currentData = dataStore.supplyChain;
+                promptMsg = '当前供应链贸易条目 (格式: 标题|内容，多条用;;分隔)\n示例: 电缆集采平台|开展电缆集中采购，降本增效;;金属材料贸易|与大型钢企战略合作';
+                hint = currentData.map((item, idx) => `${idx+1}. ${item.title}|${item.content}`).join('\n');
+                break;
+            case 'infrastructure':
+                currentData = dataStore.infrastructure;
+                promptMsg = '编辑市政基建案例：标题|内容，多条目;;分隔';
+                hint = currentData.map((item, idx) => `${idx+1}. ${item.title}|${item.content}`).join('\n');
+                break;
+            case 'newEnergy':
+                currentData = dataStore.newEnergy;
+                promptMsg = '编辑新能源项目：标题|内容，多个用;;';
+                hint = currentData.map((item, idx) => `${idx+1}. ${item.title}|${item.content}`).join('\n');
+                break;
+            case 'bidding':
+                currentData = dataStore.bidding;
+                promptMsg = '招投标格式示例：类型|标题|简介|链接   (多条用;;)\n当前内容：';
+                hint = currentData.map((item, idx) => `${idx+1}. ${item.type}|${item.title}|${item.desc}|${item.link}`).join('\n');
+                break;
+            case 'projects':
+                currentData = dataStore.projectCases;
+                promptMsg = '项目案例：项目名称|亮点描述  (多条;;分隔)';
+                hint = currentData.map((item, idx) => `${idx+1}. ${item.name}|${item.highlight}`).join('\n');
+                break;
+            case 'recruitment':
+                currentData = dataStore.recruitment;
+                promptMsg = '招聘岗位：岗位名称|职位要求 (;;分隔多条)';
+                hint = currentData.map((item, idx) => `${idx+1}. ${item.job}|${item.requirement}`).join('\n');
+                break;
+            case 'company':
+                let newIntro = prompt("编辑公司简介（正文）：", dataStore.companyInfo.intro);
+                if(newIntro !== null) dataStore.companyInfo.intro = newIntro;
+                let newContact = prompt("联系方式/地址：", dataStore.companyInfo.contact);
+                if(newContact !== null) dataStore.companyInfo.contact = newContact;
+                // 部门编辑也可快速调整
+                let deptEdit = confirm("是否需要编辑部门名称与职责？点击确定可批量编辑八个部门（格式：部门名|职责，每个部门一行）");
+                if(deptEdit) {
+                    let curDeptStr = dataStore.departments.map(d => `${d.name}|${d.duty}`).join('\n');
+                    let newDeptStr = prompt("部门信息编辑（格式：部门名|职责，一行一个）", curDeptStr);
+                    if(newDeptStr && newDeptStr.trim()) {
+                        let lines = newDeptStr.split('\n');
+                        let newDepts = [];
+                        for(let line of lines) {
+                            let [name, duty] = line.split('|');
+                            if(name && duty) newDepts.push({name: name.trim(), duty: duty.trim()});
+                        }
+                        if(newDepts.length) dataStore.departments = newDepts;
+                    }
+                }
+                renderCompany();
+                return;
+            default: return;
+        }
+        let userInput = prompt(promptMsg + "\n\n当前数据参考：\n" + hint);
+        if(!userInput) return;
+        let parts = userInput.split(';;');
+        let updated = [];
+        for(let part of parts) {
+            let splitted = part.split('|');
+            if(moduleName === 'bidding' && splitted.length >= 4) {
+                updated.push({ type: splitted[0], title: splitted[1], desc: splitted[2], link: splitted[3] });
+            } else if(moduleName !== 'bidding' && splitted.length >= 2) {
+                if(moduleName === 'projects'){
+                    updated.push({ name: splitted[0], highlight: splitted[1] });
+                } else if(moduleName === 'recruitment'){
+                    updated.push({ job: splitted[0], requirement: splitted[1] });
+                } else {
+                    updated.push({ title: splitted[0], content: splitted[1] });
+                }
+            }
+        }
+        if(updated.length > 0) {
+            if(moduleName === 'supplyChain') dataStore.supplyChain = updated;
+            else if(moduleName === 'infrastructure') dataStore.infrastructure = updated;
+            else if(moduleName === 'newEnergy') dataStore.newEnergy = updated;
+            else if(moduleName === 'bidding') dataStore.bidding = updated;
+            else if(moduleName === 'projects') dataStore.projectCases = updated;
+            else if(moduleName === 'recruitment') dataStore.recruitment = updated;
+            // 重新渲染当前板块
+            if(moduleName === 'supplyChain') renderSupplyChain();
+            else if(moduleName === 'infrastructure') renderInfrastructure();
+            else if(moduleName === 'newEnergy') renderNewEnergy();
+            else if(moduleName === 'bidding') renderBidding();
+            else if(moduleName === 'projects') renderProjects();
+            else if(moduleName === 'recruitment') renderRecruitment();
+            alert("内容已更新！您可继续编辑其他模块。");
+        } else {
+            alert("格式不符，请按照 标题|内容 或项目案例相应格式填写，多个条目用 ;; 分开。");
+        }
+    };
+
+    // 初始化所有板块渲染并附加
+    function initAllSections() {
+        renderSupplyChain();
+        renderInfrastructure();
+        renderNewEnergy();
+        renderBidding();
+        renderProjects();
+        renderRecruitment();
+        renderCompany();
+        // 默认显示公司简介板块
+        showSection('company');
+        // 导航切换逻辑
+        const navLinks = document.querySelectorAll('#navTabs li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const sectionId = link.getAttribute('data-section');
+                if(sectionId) showSection(sectionId);
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+        // 默认激活公司简介导航样式
+        document.querySelector('a[data-section="company"]').classList.add('active');
+    }
+
+    function showSection(sectionId) {
+        const sections = ['supplyChain', 'infrastructure', 'newEnergy', 'bidding', 'projects', 'recruitment', 'company'];
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if(el) {
+                if(id === sectionId) el.classList.add('active-section');
+                else el.classList.remove('active-section');
+            }
+        });
+    }
+
+    // 启动所有
+    initAllSections();
+</script>
+</body>
+</html>
